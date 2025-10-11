@@ -9,15 +9,15 @@ use Illuminate\Support\Facades\Auth;
 class LearningTopicController extends Controller
 {
     /**
-     * Show all topics for logged-in user.
+     * Show all learning topics for logged-in user.
      */
     public function index()
     {
-        $topics = LearningTopic::where('user_id', Auth::id())
+        $learning_topics = LearningTopic::where('user_id', Auth::id())
                     ->orderBy('created_at', 'desc')
                     ->get();
 
-        return view('learning-topics.index', compact('topics'));
+        return view('learning-topics.index', compact('learning_topics'));
     }
 
     /**
@@ -29,7 +29,7 @@ class LearningTopicController extends Controller
     }
 
     /**
-     * Store a newly created topic.
+     * Store a newly created learning topic.
      */
     public function store(Request $request)
     {
@@ -53,24 +53,24 @@ class LearningTopicController extends Controller
         ]);
 
         return redirect()->route('learning-topics.index')
-                         ->with('success', 'Topic added successfully!');
+                         ->with('success', 'Learning topic added successfully!');
     }
 
     /**
      * Show edit form.
      */
-    public function edit(LearningTopic $topic)
+    public function edit(LearningTopic $learning_topic)
     {
-        $this->authorizeAccess($topic);
-        return view('topics.edit', compact('topic'));
+        $this->authorizeAccess($learning_topic);
+        return view('learning-topics.edit', compact('learning_topic'));
     }
 
     /**
-     * Update an existing topic.
+     * Update an existing learning topic.
      */
-    public function update(Request $request, LearningTopic $topic)
+    public function update(Request $request, LearningTopic $learning_topic)
     {
-        $this->authorizeAccess($topic);
+        $this->authorizeAccess($learning_topic);
 
         $request->validate([
             'title' => 'required|string|max:255',
@@ -80,31 +80,36 @@ class LearningTopicController extends Controller
             'resource_link' => 'nullable|url',
         ]);
 
-        $topic->update($request->all());
+        $learning_topic->update($request->all());
 
         return redirect()->route('learning-topics.index')
-                         ->with('success', 'Topic updated successfully!');
+                         ->with('success', 'Learning topic updated successfully!');
     }
 
     /**
-     * Delete a topic.
+     * Delete a learning topic.
      */
-    public function destroy(LearningTopic $topic)
+    public function destroy(LearningTopic $learning_topic)
     {
-        $this->authorizeAccess($topic);
+        /*dd([
+            'auth_id' => Auth::id(),
+            'topic_user_id' => $learning_topic->user_id,
+        ]);*/
 
-        $topic->delete();
+        $this->authorizeAccess($learning_topic);
+
+        $learning_topic->delete();
 
         return redirect()->route('learning-topics.index')
-                         ->with('success', 'Topic deleted successfully!');
+                         ->with('success', 'Learning topic deleted successfully!');
     }
 
     /**
-     * Ensure topic belongs to logged-in user.
+     * Ensure learning topic belongs to logged-in user.
      */
-    private function authorizeAccess(LearningTopic $topic)
+    private function authorizeAccess(LearningTopic $learning_topic)
     {
-        if ($topic->user_id !== Auth::id()) {
+        if ($learning_topic->user_id !== Auth::id()) {
             abort(403, 'Unauthorized action.');
         }
     }
@@ -123,7 +128,7 @@ class LearningTopicController extends Controller
 {
     public function index()
     {
-        $topics = LearningTopic::where('user_id', Auth::id())
+        $learning_topics = LearningTopic::where('user_id', Auth::id())
                     ->orderBy('created_at', 'desc')
                     ->get();
 
