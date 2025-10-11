@@ -24,8 +24,19 @@
         </div>
 
         <div class="flex-1">
-            <x-input-label for="progress" :value="__('Progress (%)')" />
-            <x-text-input id="progress" name="progress" type="number" class="mt-1 block" value="0" min="0" max="100" />
+            <x-input-label for="progress" :value="__('Progress')" />
+            <x-select 
+                id="progress"
+                name="progress"
+                label="Status"
+                :options="[
+                    'Not Started' => 'Not Started',
+                    'In Progress' => 'In Progress',
+                    'Completed' => 'Completed',
+                ]"
+                :selected="old('progress', 'Not Started')"
+                class="mt-1 block"
+            />
         </div>
     </div>
 

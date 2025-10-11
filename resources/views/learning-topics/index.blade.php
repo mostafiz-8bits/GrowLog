@@ -37,7 +37,7 @@
 
         {{-- Topics List --}}
         @if($topics->isEmpty())
-            <div class="text-center py-16 bg-base-200 rounded-xl bg-gray-200 dark:bg-gray-800 border border-dashed border-gray-500 dark:border-gray-300">
+            <div class="text-center py-16 bg-base-200 rounded-xl bg-gray-200 dark:bg-gray-700 border border-dashed border-gray-500 dark:border-gray-300">
                 <h3 class="text-lg font-medium text-gray-700 dark:text-gray-300 mb-2">No topics added yet</h3>
                 <p class="text-gray-500 dark:text-gray-400 mb-4">Start your learning journey by adding your first topic!</p>
                 <x-secondary-button 
