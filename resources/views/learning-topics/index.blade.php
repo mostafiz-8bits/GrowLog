@@ -1,4 +1,11 @@
 <x-app-layout>
+    <div x-data="{ 
+        editingTopic: null,
+        openEditModal(topic) {
+            this.editingTopic = JSON.parse(JSON.stringify(JSON.parse(topic)));
+            $dispatch('open-modal', 'edit-topic-modal');
+        }
+    }">
     {{-- Page Header --}}
     <x-slot name="header">
         <h2 class="font-semibold text-2xl text-gray-800 dark:text-gray-200 leading-tight">
@@ -72,17 +79,17 @@
                                 </span>
 
                                 <div class="flex items-center gap-2">
-                                    <a href="{{ route('learning-topics.edit', $learning_topic->id) }}"
-                                       class="btn btn-outline btn-xs">
-                                       Edit
-                                    </a>
+                                    <x-secondary-button
+                                        @click.prevent="openEditModal('{{ $learning_topic->toJson() }}')">
+                                            Edit
+                                    </x-secondary-button>
                                     <form action="{{ route('learning-topics.destroy', $learning_topic->id) }}" method="POST"
                                           onsubmit="return confirm('Are you sure you want to delete this topic?');">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-error btn-xs">
+                                        <x-danger-button type="submit" class="btn-xs">
                                             Delete
-                                        </button>
+                                        </x-danger-button>
                                     </form>
                                 </div>
                             </div>
@@ -96,4 +103,9 @@
     <x-modal name="add-topic-modal" :show="false" maxWidth="2xl">
         @include('learning-topics.partials.create-form')
     </x-modal>
+
+    <x-modal name="edit-topic-modal" :show="false" maxWidth="2xl">
+        @include('learning-topics.partials.edit-form')
+    </x-modal>
+    </div>
 </x-app-layout>

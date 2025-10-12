@@ -62,7 +62,7 @@ class LearningTopicController extends Controller
     public function edit(LearningTopic $learning_topic)
     {
         $this->authorizeAccess($learning_topic);
-        return view('learning-topics.edit', compact('learning_topic'));
+        return view('learning-topics.partials.edit-form', compact('learning_topic'));
     }
 
     /**
