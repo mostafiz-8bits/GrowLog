@@ -44,10 +44,11 @@
 
         {{-- Topics List --}}
         @if($learning_topics->isEmpty())
-            <div class="text-center py-16 bg-base-200 rounded-xl bg-gray-200 dark:bg-gray-700 border border-dashed border-gray-500 dark:border-gray-300">
+            <div class="text-center py-16 rounded-xl bg-gray-100 dark:bg-gray-800 border border-dashed border-gray-500 dark:border-gray-300">
                 <h3 class="text-lg font-medium text-gray-700 dark:text-gray-300 mb-2">No topics added yet</h3>
                 <p class="text-gray-500 dark:text-gray-400 mb-4">Start your learning journey by adding your first topic!</p>
-                <x-secondary-button 
+                <x-secondary-button
+                    size="sm" 
                     x-data 
                     @click.prevent="$dispatch('open-modal', 'add-topic-modal')">
                     + Add Topic
@@ -80,6 +81,7 @@
 
                                 <div class="flex items-center gap-2">
                                     <x-secondary-button
+                                        size="sm"
                                         @click.prevent="openEditModal('{{ $learning_topic->toJson() }}')">
                                             Edit
                                     </x-secondary-button>
@@ -87,7 +89,7 @@
                                           onsubmit="return confirm('Are you sure you want to delete this topic?');">
                                         @csrf
                                         @method('DELETE')
-                                        <x-danger-button type="submit" class="btn-xs">
+                                        <x-danger-button type="submit" size="sm">
                                             Delete
                                         </x-danger-button>
                                     </form>
